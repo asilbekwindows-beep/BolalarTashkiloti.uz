@@ -1,0 +1,1968 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>O'zbekiston Bolalar Tashkiloti — BolalarTashkiloti.uz</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+  :root {
+    --blue: #1565C0;
+    --blue-light: #1E88E5;
+    --blue-dark: #0D47A1;
+    --green: #2E7D32;
+    --green-light: #43A047;
+    --yellow: #F9A825;
+    --yellow-light: #FDD835;
+    --white: #ffffff;
+    --bg: #F5F8FF;
+    --text: #1a1a2e;
+    --text-muted: #546E7A;
+    --border: #E3ECF8;
+    --shadow: 0 8px 32px rgba(21,101,192,0.10);
+    --radius: 18px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* ===== NAVBAR ===== */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    background: rgba(255,255,255,0.97);
+    backdrop-filter: blur(12px);
+    border-bottom: 2px solid var(--border);
+    padding: 0 5%;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 72px;
+    box-shadow: 0 2px 20px rgba(21,101,192,0.08);
+  }
+
+  .nav-logo {
+    display: flex; align-items: center; gap: 12px;
+    text-decoration: none;
+  }
+
+  .nav-logo .logo-icon {
+    width: 48px; height: 48px;
+    background: linear-gradient(135deg, var(--blue), var(--blue-light));
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px; color: white;
+    box-shadow: 0 4px 12px rgba(21,101,192,0.3);
+  }
+
+  .nav-logo .logo-text {
+    line-height: 1.1;
+  }
+
+  .nav-logo .logo-text span:first-child {
+    display: block;
+    font-size: 15px; font-weight: 900;
+    color: var(--blue-dark);
+    letter-spacing: -0.3px;
+  }
+
+  .nav-logo .logo-text span:last-child {
+    display: block;
+    font-size: 11px; font-weight: 600;
+    color: var(--text-muted);
+    letter-spacing: 0.5px;
+  }
+
+  .nav-links {
+    display: flex; align-items: center; gap: 4px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    color: var(--text);
+    font-size: 14px; font-weight: 700;
+    padding: 8px 14px;
+    border-radius: 10px;
+    transition: all 0.2s;
+  }
+
+  .nav-links a:hover { background: var(--bg); color: var(--blue); }
+
+  .nav-actions { display: flex; align-items: center; gap: 10px; }
+
+  .lang-btn {
+    border: 2px solid var(--border);
+    background: white;
+    color: var(--text-muted);
+    font-size: 12px; font-weight: 700;
+    padding: 6px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: 'Nunito', sans-serif;
+    transition: all 0.2s;
+  }
+
+  .lang-btn.active, .lang-btn:hover {
+    background: var(--blue); color: white; border-color: var(--blue);
+  }
+
+  .btn-member {
+    background: linear-gradient(135deg, var(--yellow), var(--yellow-light));
+    color: var(--blue-dark);
+    font-weight: 900;
+    font-size: 14px;
+    padding: 10px 20px;
+    border-radius: 12px;
+    text-decoration: none;
+    border: none; cursor: pointer;
+    font-family: 'Nunito', sans-serif;
+    box-shadow: 0 4px 12px rgba(249,168,37,0.35);
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+
+  .btn-member:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(249,168,37,0.45); }
+
+  .hamburger {
+    display: none;
+    flex-direction: column; gap: 5px;
+    cursor: pointer; padding: 5px;
+  }
+
+  .hamburger span {
+    display: block; width: 24px; height: 3px;
+    background: var(--blue); border-radius: 3px;
+    transition: all 0.3s;
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #0D47A1 0%, #1565C0 40%, #1976D2 70%, #0288D1 100%);
+    display: flex; align-items: center;
+    padding: 100px 5% 60px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Ccircle cx='30' cy='30' r='4'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+
+  .hero-shapes .shape {
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0.08;
+  }
+
+  .hero-shapes .s1 {
+    width: 500px; height: 500px;
+    background: white;
+    top: -150px; right: -100px;
+  }
+
+  .hero-shapes .s2 {
+    width: 300px; height: 300px;
+    background: var(--yellow);
+    bottom: -100px; left: 30%;
+    opacity: 0.12;
+  }
+
+  .hero-shapes .s3 {
+    width: 200px; height: 200px;
+    background: var(--green-light);
+    top: 100px; left: 45%;
+    opacity: 0.1;
+  }
+
+  .hero-content {
+    max-width: 700px;
+    position: relative; z-index: 2;
+    animation: fadeUp 0.8s ease;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 100px;
+    padding: 8px 18px;
+    margin-bottom: 28px;
+    color: white;
+    font-size: 13px; font-weight: 700;
+    letter-spacing: 0.5px;
+  }
+
+  .hero-badge .dot {
+    width: 8px; height: 8px;
+    background: var(--yellow-light);
+    border-radius: 50%;
+    animation: pulse 1.5s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 5vw, 64px);
+    font-weight: 800;
+    color: white;
+    line-height: 1.1;
+    margin-bottom: 24px;
+  }
+
+  .hero h1 span { color: var(--yellow-light); }
+
+  .hero p {
+    font-size: clamp(15px, 2vw, 18px);
+    color: rgba(255,255,255,0.85);
+    line-height: 1.7;
+    margin-bottom: 36px;
+    max-width: 560px;
+  }
+
+  .hero-btns {
+    display: flex; gap: 14px; flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: white;
+    color: var(--blue-dark);
+    font-family: 'Nunito', sans-serif;
+    font-weight: 900; font-size: 15px;
+    padding: 14px 28px;
+    border-radius: 14px;
+    text-decoration: none; border: none; cursor: pointer;
+    box-shadow: 0 6px 24px rgba(0,0,0,0.15);
+    transition: all 0.2s;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+
+  .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
+
+  .btn-secondary {
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(8px);
+    color: white;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 900; font-size: 15px;
+    padding: 14px 28px;
+    border-radius: 14px;
+    text-decoration: none;
+    border: 2px solid rgba(255,255,255,0.4);
+    cursor: pointer;
+    transition: all 0.2s;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+
+  .btn-secondary:hover { background: rgba(255,255,255,0.25); transform: translateY(-3px); }
+
+  .hero-right {
+    position: absolute; right: 5%; top: 50%; transform: translateY(-50%);
+    z-index: 2;
+    display: flex; flex-direction: column; gap: 16px;
+    animation: fadeUp 0.8s ease 0.3s both;
+  }
+
+  .stat-card {
+    background: rgba(255,255,255,0.12);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 16px;
+    padding: 18px 24px;
+    color: white;
+    min-width: 180px;
+    transition: all 0.2s;
+  }
+
+  .stat-card:hover { background: rgba(255,255,255,0.2); transform: translateX(-5px); }
+
+  .stat-card .num {
+    font-size: 32px; font-weight: 900;
+    color: var(--yellow-light);
+    line-height: 1;
+  }
+
+  .stat-card .label {
+    font-size: 13px; font-weight: 600;
+    color: rgba(255,255,255,0.8);
+    margin-top: 4px;
+  }
+
+  /* ===== SECTIONS ===== */
+  section { padding: 80px 5%; }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: 56px;
+  }
+
+  .section-tag {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--blue), var(--blue-light));
+    color: white;
+    font-size: 12px; font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 6px 16px;
+    border-radius: 100px;
+    margin-bottom: 14px;
+  }
+
+  .section-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 4vw, 44px);
+    font-weight: 800;
+    color: var(--text);
+    line-height: 1.2;
+    margin-bottom: 14px;
+  }
+
+  .section-header p {
+    color: var(--text-muted);
+    font-size: 16px;
+    max-width: 580px;
+    margin: 0 auto;
+    line-height: 1.7;
+  }
+
+  /* ===== ABOUT ===== */
+  #haqimizda {
+    background: white;
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .about-visual {
+    position: relative;
+  }
+
+  .about-img-main {
+    width: 100%; border-radius: 24px;
+    background: linear-gradient(135deg, var(--blue-light), var(--green-light));
+    height: 380px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 80px;
+    box-shadow: var(--shadow);
+  }
+
+  .about-badge-float {
+    position: absolute;
+    background: white;
+    border-radius: 16px;
+    padding: 14px 18px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.12);
+    display: flex; align-items: center; gap: 10px;
+    font-weight: 700; font-size: 14px;
+  }
+
+  .about-badge-float.b1 { bottom: -20px; left: -20px; }
+  .about-badge-float.b2 { top: -20px; right: -20px; }
+
+  .about-badge-float .ico {
+    width: 38px; height: 38px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+  }
+
+  .about-text { }
+
+  .about-text h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 3vw, 40px);
+    font-weight: 800; margin-bottom: 18px;
+    line-height: 1.2;
+  }
+
+  .about-text p {
+    color: var(--text-muted);
+    font-size: 15px; line-height: 1.8;
+    margin-bottom: 14px;
+  }
+
+  .values-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 12px; margin-top: 28px;
+  }
+
+  .value-item {
+    display: flex; align-items: center; gap: 10px;
+    background: var(--bg);
+    border-radius: 12px;
+    padding: 12px 16px;
+    font-size: 14px; font-weight: 700;
+    transition: all 0.2s;
+  }
+
+  .value-item:hover { background: var(--blue); color: white; }
+  .value-item:hover .vi { background: rgba(255,255,255,0.2); }
+
+  .value-item .vi {
+    width: 32px; height: 32px;
+    background: white;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+
+  /* ===== DIRECTIONS ===== */
+  #yonalishlar { background: var(--bg); }
+
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .dir-card {
+    background: white;
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transition: all 0.3s;
+    cursor: pointer;
+  }
+
+  .dir-card:hover { transform: translateY(-8px); box-shadow: 0 20px 50px rgba(21,101,192,0.15); }
+
+  .dir-card-header {
+    height: 140px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 52px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .dir-card-header::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: inherit;
+    opacity: 0.3;
+    filter: blur(20px);
+    transform: scale(1.5);
+    z-index: 0;
+  }
+
+  .dir-card-header span { position: relative; z-index: 1; }
+
+  .dir-card-body { padding: 20px; }
+
+  .dir-card-body h3 {
+    font-size: 16px; font-weight: 800;
+    margin-bottom: 8px;
+  }
+
+  .dir-card-body p {
+    font-size: 13px; color: var(--text-muted);
+    line-height: 1.6; margin-bottom: 14px;
+  }
+
+  .dir-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+
+  .dir-tag {
+    background: var(--bg);
+    color: var(--blue);
+    font-size: 11px; font-weight: 700;
+    padding: 4px 10px; border-radius: 100px;
+  }
+
+  .age-badge {
+    display: inline-flex; align-items: center; gap: 5px;
+    background: var(--blue);
+    color: white;
+    font-size: 11px; font-weight: 700;
+    padding: 4px 10px; border-radius: 100px;
+  }
+
+  /* ===== EVENTS ===== */
+  #tadbirlar { background: white; }
+
+  .events-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px;
+    max-width: 1200px;
+    margin: 0 auto 40px;
+  }
+
+  .event-card {
+    background: white;
+    border: 2px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    transition: all 0.3s;
+  }
+
+  .event-card:hover { border-color: var(--blue); box-shadow: var(--shadow); transform: translateY(-4px); }
+
+  .event-card-top {
+    height: 130px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 48px;
+    position: relative;
+  }
+
+  .event-date-badge {
+    position: absolute; top: 14px; left: 14px;
+    background: white;
+    border-radius: 12px;
+    padding: 8px 12px;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+    min-width: 52px;
+  }
+
+  .event-date-badge .day { font-size: 22px; font-weight: 900; color: var(--blue); line-height: 1; }
+  .event-date-badge .mon { font-size: 11px; font-weight: 700; color: var(--text-muted); }
+
+  .event-type-badge {
+    position: absolute; top: 14px; right: 14px;
+    font-size: 11px; font-weight: 700;
+    padding: 5px 12px; border-radius: 100px;
+    background: var(--yellow); color: var(--blue-dark);
+  }
+
+  .event-card-body { padding: 20px; }
+  .event-card-body h3 { font-size: 16px; font-weight: 800; margin-bottom: 8px; }
+  .event-card-body p { font-size: 13px; color: var(--text-muted); line-height: 1.6; margin-bottom: 14px; }
+
+  .event-meta { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+  .event-meta span {
+    display: flex; align-items: center; gap: 5px;
+    font-size: 12px; font-weight: 700; color: var(--text-muted);
+  }
+
+  /* ===== GALLERY ===== */
+  #galereya { background: var(--bg); }
+
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: auto;
+    gap: 16px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .gallery-item {
+    border-radius: 16px;
+    overflow: hidden;
+    position: relative;
+    cursor: pointer;
+  }
+
+  .gallery-item:nth-child(1) { grid-column: span 2; grid-row: span 2; }
+  .gallery-item:nth-child(4) { grid-column: span 2; }
+
+  .gallery-img {
+    width: 100%; height: 100%;
+    min-height: 180px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 48px;
+    transition: all 0.4s;
+  }
+
+  .gallery-item:nth-child(1) .gallery-img { min-height: 376px; font-size: 72px; }
+
+  .gallery-overlay {
+    position: absolute; inset: 0;
+    background: rgba(13,71,161,0.7);
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0; transition: all 0.3s;
+    color: white; font-size: 28px;
+  }
+
+  .gallery-item:hover .gallery-overlay { opacity: 1; }
+  .gallery-item:hover .gallery-img { transform: scale(1.05); }
+
+  /* ===== NEWS ===== */
+  #yangiliklar { background: white; }
+
+  .news-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .news-card {
+    background: white;
+    border: 2px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    transition: all 0.3s;
+  }
+
+  .news-card:hover { border-color: var(--blue); transform: translateY(-4px); box-shadow: var(--shadow); }
+
+  .news-card-img {
+    height: 160px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 52px;
+  }
+
+  .news-card-body { padding: 20px; }
+
+  .news-cat {
+    display: inline-block;
+    font-size: 11px; font-weight: 800;
+    text-transform: uppercase; letter-spacing: 1px;
+    color: var(--blue); margin-bottom: 10px;
+  }
+
+  .news-card-body h3 { font-size: 16px; font-weight: 800; margin-bottom: 8px; line-height: 1.3; }
+  .news-card-body p { font-size: 13px; color: var(--text-muted); line-height: 1.6; margin-bottom: 14px; }
+  .news-date { font-size: 12px; color: var(--text-muted); font-weight: 600; }
+
+  /* ===== PARENTS ===== */
+  #ota-onalar {
+    background: linear-gradient(135deg, #E3F2FD, #E8F5E9);
+  }
+
+  .parents-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 24px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .parent-card {
+    background: white;
+    border-radius: var(--radius);
+    padding: 28px 24px;
+    box-shadow: var(--shadow);
+    transition: all 0.3s;
+    text-align: center;
+  }
+
+  .parent-card:hover { transform: translateY(-6px); }
+
+  .parent-card .icon {
+    width: 64px; height: 64px;
+    border-radius: 18px;
+    margin: 0 auto 16px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 28px;
+  }
+
+  .parent-card h3 { font-size: 16px; font-weight: 800; margin-bottom: 8px; }
+  .parent-card p { font-size: 13px; color: var(--text-muted); line-height: 1.6; }
+
+  .faq-list { max-width: 800px; margin: 40px auto 0; }
+
+  .faq-item {
+    background: white;
+    border-radius: 14px;
+    margin-bottom: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 12px rgba(21,101,192,0.06);
+  }
+
+  .faq-q {
+    padding: 18px 22px;
+    font-weight: 800; font-size: 15px;
+    display: flex; justify-content: space-between; align-items: center;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+
+  .faq-q:hover { background: var(--bg); }
+
+  .faq-a {
+    padding: 0 22px;
+    max-height: 0; overflow: hidden;
+    font-size: 14px; color: var(--text-muted); line-height: 1.7;
+    transition: all 0.3s;
+  }
+
+  .faq-item.open .faq-a { max-height: 200px; padding: 0 22px 18px; }
+
+  .faq-item.open .faq-q { color: var(--blue); }
+
+  /* ===== MEMBERSHIP ===== */
+  #azobulish {
+    background: linear-gradient(135deg, var(--blue-dark), var(--blue), var(--blue-light));
+    color: white;
+  }
+
+  .membership-container {
+    max-width: 700px;
+    margin: 0 auto;
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 28px;
+    padding: 48px 44px;
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+
+  .form-group { margin-bottom: 16px; }
+
+  .form-group label {
+    display: block;
+    font-size: 13px; font-weight: 700;
+    color: rgba(255,255,255,0.85);
+    margin-bottom: 6px;
+  }
+
+  .form-group input,
+  .form-group select {
+    width: 100%;
+    background: rgba(255,255,255,0.12);
+    border: 2px solid rgba(255,255,255,0.2);
+    border-radius: 12px;
+    padding: 12px 16px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 14px; font-weight: 600;
+    color: white;
+    outline: none;
+    transition: all 0.2s;
+  }
+
+  .form-group input::placeholder { color: rgba(255,255,255,0.45); }
+
+  .form-group input:focus,
+  .form-group select:focus {
+    border-color: var(--yellow-light);
+    background: rgba(255,255,255,0.18);
+  }
+
+  .form-group select option { background: var(--blue-dark); color: white; }
+
+  .checkbox-group {
+    display: flex; align-items: flex-start; gap: 10px;
+    margin-bottom: 24px;
+    font-size: 13px; color: rgba(255,255,255,0.8); line-height: 1.5;
+  }
+
+  .checkbox-group input[type="checkbox"] { margin-top: 2px; flex-shrink: 0; }
+
+  .btn-submit {
+    width: 100%;
+    background: var(--yellow);
+    color: var(--blue-dark);
+    font-family: 'Nunito', sans-serif;
+    font-size: 16px; font-weight: 900;
+    padding: 16px;
+    border-radius: 14px;
+    border: none; cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: 0 6px 24px rgba(249,168,37,0.4);
+  }
+
+  .btn-submit:hover { transform: translateY(-3px); background: var(--yellow-light); }
+
+  /* ===== CONTACT ===== */
+  #boglanish { background: var(--bg); }
+
+  .contact-wrapper {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    max-width: 1100px;
+    margin: 0 auto;
+    align-items: start;
+  }
+
+  .contact-info-cards { display: flex; flex-direction: column; gap: 16px; }
+
+  .contact-card {
+    background: white;
+    border-radius: 16px;
+    padding: 20px 22px;
+    display: flex; align-items: center; gap: 16px;
+    box-shadow: var(--shadow);
+    transition: all 0.2s;
+    text-decoration: none; color: var(--text);
+  }
+
+  .contact-card:hover { transform: translateX(6px); border-left: 4px solid var(--blue); }
+
+  .contact-card .cc-icon {
+    width: 48px; height: 48px;
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+
+  .contact-card .cc-text { }
+  .contact-card .cc-text .cc-label { font-size: 12px; font-weight: 700; color: var(--text-muted); margin-bottom: 2px; }
+  .contact-card .cc-text .cc-val { font-size: 15px; font-weight: 800; }
+
+  .map-placeholder {
+    background: linear-gradient(135deg, #E3F2FD, var(--bg));
+    border-radius: 20px;
+    height: 280px;
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column; gap: 10px;
+    font-size: 48px;
+    border: 2px dashed var(--border);
+    margin-top: 16px;
+  }
+
+  .map-placeholder p { font-size: 14px; font-weight: 700; color: var(--text-muted); }
+
+  .contact-form-box {
+    background: white;
+    border-radius: 24px;
+    padding: 36px;
+    box-shadow: var(--shadow);
+  }
+
+  .contact-form-box h3 {
+    font-size: 22px; font-weight: 800; margin-bottom: 24px;
+  }
+
+  .contact-form-box .form-group label { color: var(--text-muted); }
+
+  .contact-form-box input,
+  .contact-form-box textarea {
+    width: 100%;
+    background: var(--bg);
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 16px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 14px; font-weight: 600;
+    color: var(--text);
+    outline: none;
+    transition: all 0.2s;
+    resize: vertical;
+  }
+
+  .contact-form-box input:focus,
+  .contact-form-box textarea:focus {
+    border-color: var(--blue);
+    background: white;
+  }
+
+  .contact-form-box .btn-submit {
+    background: var(--blue);
+    color: white;
+    box-shadow: 0 6px 20px rgba(21,101,192,0.35);
+  }
+
+  .contact-form-box .btn-submit:hover { background: var(--blue-dark); }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: var(--blue-dark);
+    color: white;
+    padding: 60px 5% 30px;
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 40px;
+    margin-bottom: 40px;
+  }
+
+  .footer-brand .logo-row {
+    display: flex; align-items: center; gap: 12px; margin-bottom: 16px;
+  }
+
+  .footer-brand .logo-row .fi {
+    width: 44px; height: 44px;
+    background: rgba(255,255,255,0.15);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+  }
+
+  .footer-brand .logo-row span {
+    font-size: 16px; font-weight: 900;
+  }
+
+  .footer-brand p {
+    font-size: 13px; color: rgba(255,255,255,0.65);
+    line-height: 1.7; margin-bottom: 20px;
+  }
+
+  .social-links { display: flex; gap: 10px; }
+
+  .social-links a {
+    width: 38px; height: 38px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    color: white; text-decoration: none; font-size: 15px;
+    transition: all 0.2s;
+  }
+
+  .social-links a:hover { background: var(--yellow); color: var(--blue-dark); transform: translateY(-3px); }
+
+  .footer-col h4 {
+    font-size: 14px; font-weight: 800;
+    margin-bottom: 16px;
+    text-transform: uppercase; letter-spacing: 1px;
+    color: rgba(255,255,255,0.5);
+  }
+
+  .footer-col ul { list-style: none; }
+
+  .footer-col ul li { margin-bottom: 10px; }
+
+  .footer-col ul li a {
+    text-decoration: none; color: rgba(255,255,255,0.75);
+    font-size: 14px; font-weight: 600;
+    transition: all 0.2s;
+  }
+
+  .footer-col ul li a:hover { color: var(--yellow-light); padding-left: 4px; }
+
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.1);
+    padding-top: 24px;
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 12px;
+  }
+
+  .footer-bottom p { font-size: 13px; color: rgba(255,255,255,0.45); }
+
+  .footer-certs { display: flex; gap: 10px; }
+
+  .cert-badge {
+    background: rgba(255,255,255,0.08);
+    border-radius: 8px;
+    padding: 6px 12px;
+    font-size: 11px; font-weight: 700;
+    color: rgba(255,255,255,0.6);
+    display: flex; align-items: center; gap: 5px;
+  }
+
+  /* ===== CERTIFICATE SECTION ===== */
+  #sertifikat { background: white; }
+
+  .cert-container {
+    max-width: 900px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+  }
+
+  .cert-preview {
+    background: linear-gradient(135deg, #E3F2FD, #E8F5E9);
+    border: 3px solid var(--blue);
+    border-radius: 20px;
+    padding: 36px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cert-preview::before {
+    content: '';
+    position: absolute; inset: 8px;
+    border: 2px dashed rgba(21,101,192,0.2);
+    border-radius: 14px;
+  }
+
+  .cert-preview .cert-logo { font-size: 48px; margin-bottom: 12px; }
+  .cert-preview h3 { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 800; color: var(--blue-dark); margin-bottom: 8px; }
+  .cert-preview p { font-size: 13px; color: var(--text-muted); margin-bottom: 16px; }
+  .cert-preview .cert-name { font-size: 22px; font-weight: 900; color: var(--blue); border-bottom: 2px solid var(--blue-light); padding-bottom: 8px; display: inline-block; }
+
+  .cert-info h3 { font-size: 24px; font-weight: 800; margin-bottom: 14px; }
+  .cert-info p { font-size: 14px; color: var(--text-muted); line-height: 1.7; margin-bottom: 20px; }
+  .cert-steps { list-style: none; margin-bottom: 24px; }
+  .cert-steps li {
+    display: flex; align-items: center; gap: 12px;
+    font-size: 14px; font-weight: 700;
+    padding: 10px 0; border-bottom: 1px solid var(--border);
+  }
+  .cert-steps li .step-num {
+    width: 28px; height: 28px;
+    background: var(--blue); color: white;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 900; flex-shrink: 0;
+  }
+
+  .btn-green {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: linear-gradient(135deg, var(--green), var(--green-light));
+    color: white;
+    font-family: 'Nunito', sans-serif;
+    font-size: 15px; font-weight: 900;
+    padding: 14px 28px;
+    border-radius: 14px;
+    text-decoration: none; border: none; cursor: pointer;
+    box-shadow: 0 6px 20px rgba(46,125,50,0.3);
+    transition: all 0.2s;
+  }
+
+  .btn-green:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(46,125,50,0.4); }
+
+  /* ===== SCROLL TO TOP ===== */
+  .scroll-top {
+    position: fixed; bottom: 30px; right: 30px;
+    width: 48px; height: 48px;
+    background: var(--blue);
+    color: white; border: none; cursor: pointer;
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+    box-shadow: 0 6px 20px rgba(21,101,192,0.4);
+    transition: all 0.2s;
+    z-index: 999;
+    opacity: 0; pointer-events: none;
+  }
+
+  .scroll-top.visible { opacity: 1; pointer-events: all; }
+  .scroll-top:hover { background: var(--blue-dark); transform: translateY(-3px); }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 1024px) {
+    .hero-right { display: none; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+  }
+
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    .about-grid, .contact-wrapper, .cert-container { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    .gallery-grid { grid-template-columns: 1fr 1fr; }
+    .gallery-item:nth-child(1) { grid-column: span 2; }
+    .gallery-item:nth-child(4) { grid-column: span 1; }
+    .footer-grid { grid-template-columns: 1fr; }
+    .membership-container { padding: 30px 24px; }
+    .values-grid { grid-template-columns: 1fr; }
+    nav { padding: 0 4%; }
+    section { padding: 60px 4%; }
+  }
+
+  @media (max-width: 480px) {
+    .hero-btns { flex-direction: column; }
+    .gallery-grid { grid-template-columns: 1fr; }
+    .gallery-item:nth-child(1) { grid-column: span 1; }
+    .gallery-item:nth-child(4) { grid-column: span 1; }
+  }
+
+  /* ===== ANIMATIONS ===== */
+  .fade-in {
+    opacity: 0; transform: translateY(20px);
+    transition: all 0.6s ease;
+  }
+
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+  .stagger-1 { transition-delay: 0.1s; }
+  .stagger-2 { transition-delay: 0.2s; }
+  .stagger-3 { transition-delay: 0.3s; }
+
+  /* ===== MOBILE NAV ===== */
+  .mobile-nav {
+    position: fixed; top: 72px; left: 0; right: 0;
+    background: white;
+    border-bottom: 2px solid var(--border);
+    padding: 20px 5%;
+    z-index: 999;
+    display: none;
+    flex-direction: column; gap: 4px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+  }
+
+  .mobile-nav.open { display: flex; }
+
+  .mobile-nav a {
+    text-decoration: none; color: var(--text);
+    font-size: 15px; font-weight: 700;
+    padding: 12px 16px; border-radius: 10px;
+    transition: all 0.2s;
+  }
+
+  .mobile-nav a:hover { background: var(--bg); color: var(--blue); }
+
+  /* Telegram button */
+  .telegram-float {
+    position: fixed;
+    bottom: 90px; right: 30px;
+    z-index: 999;
+  }
+
+  .telegram-float a {
+    display: flex; align-items: center; justify-content: center;
+    width: 52px; height: 52px;
+    background: #0088CC;
+    border-radius: 16px;
+    color: white; font-size: 22px;
+    text-decoration: none;
+    box-shadow: 0 6px 20px rgba(0,136,204,0.4);
+    transition: all 0.2s;
+  }
+
+  .telegram-float a:hover { transform: translateY(-4px); }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <a href="#" class="nav-logo">
+    <div class="logo-icon">🌟</div>
+    <div class="logo-text">
+      <span>O'zbekiston Bolalar Tashkiloti</span>
+      <span>BolalarTashkiloti.uz</span>
+    </div>
+  </a>
+
+  <ul class="nav-links">
+    <li><a href="#haqimizda">Biz haqimizda</a></li>
+    <li><a href="#yonalishlar">Yo'nalishlar</a></li>
+    <li><a href="#tadbirlar">Tadbirlar</a></li>
+    <li><a href="#galereya">Galereya</a></li>
+    <li><a href="#ota-onalar">Ota-onalar</a></li>
+    <li><a href="#boglanish">Bog'lanish</a></li>
+  </ul>
+
+  <div class="nav-actions">
+    <button class="lang-btn active" onclick="setLang('uz')">UZ</button>
+    <button class="lang-btn" onclick="setLang('ru')">RU</button>
+    <button class="lang-btn" onclick="setLang('en')">EN</button>
+    <a href="#azobulish" class="btn-member">⭐ A'zo bo'lish</a>
+  </div>
+
+  <div class="hamburger" onclick="toggleMobileNav()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- MOBILE NAV -->
+<div class="mobile-nav" id="mobileNav">
+  <a href="#haqimizda" onclick="toggleMobileNav()">Biz haqimizda</a>
+  <a href="#yonalishlar" onclick="toggleMobileNav()">Yo'nalishlar</a>
+  <a href="#tadbirlar" onclick="toggleMobileNav()">Tadbirlar</a>
+  <a href="#galereya" onclick="toggleMobileNav()">Galereya</a>
+  <a href="#ota-onalar" onclick="toggleMobileNav()">Ota-onalar</a>
+  <a href="#sertifikat" onclick="toggleMobileNav()">Sertifikat</a>
+  <a href="#boglanish" onclick="toggleMobileNav()">Bog'lanish</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="bosh">
+  <div class="hero-shapes">
+    <div class="shape s1"></div>
+    <div class="shape s2"></div>
+    <div class="shape s3"></div>
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-badge">
+      <div class="dot"></div>
+      O'zbekiston bo'ylab faol tashkilot
+    </div>
+    <h1>Kelajak — bilimli va<br><span>faol yoshlar</span> qo'lida!</h1>
+    <p>O'zbekiston Bolalar Tashkiloti — bolalar va yoshlarning har tomonlama rivojlanishi, vatanparvarlik va jamoa ruhini tarbiyalash uchun yaratilgan rasmiy tashkilot.</p>
+    <div class="hero-btns">
+      <a href="#azobulish" class="btn-primary"><i class="fas fa-star"></i> A'zo bo'lish</a>
+      <a href="#tadbirlar" class="btn-secondary"><i class="fas fa-calendar-alt"></i> Tadbirlar</a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="stat-card">
+      <div class="num">100 000+</div>
+      <div class="label">Faol a'zolar</div>
+    </div>
+    <div class="stat-card">
+      <div class="num">14</div>
+      <div class="label">Hudud va viloyat</div>
+    </div>
+    <div class="stat-card">
+      <div class="num">500+</div>
+      <div class="label">O'tkazilgan tadbirlar</div>
+    </div>
+    <div class="stat-card">
+      <div class="num">10+</div>
+      <div class="label">Faoliyat yo'nalishlari</div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="haqimizda">
+  <div class="about-grid">
+    <div class="about-visual fade-in">
+      <div class="about-img-main">🏫</div>
+      <div class="about-badge-float b1">
+        <div class="ico" style="background:#E3F2FD;">🏆</div>
+        <div>
+          <div style="font-size:18px;font-weight:900;color:var(--blue);">2010</div>
+          <div style="font-size:12px;color:var(--text-muted);">yil tashkil etilgan</div>
+        </div>
+      </div>
+      <div class="about-badge-float b2">
+        <div class="ico" style="background:#E8F5E9;">⭐</div>
+        <div>
+          <div style="font-size:14px;font-weight:900;color:var(--green);">Davlat tomonidan</div>
+          <div style="font-size:12px;color:var(--text-muted);">sertifikatlangan</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="about-text fade-in stagger-1">
+      <div class="section-tag">Biz haqimizda</div>
+      <h2>Yoshlarni kelajakka tayyorlovchi tashkilot</h2>
+      <p>O'zbekiston Bolalar Tashkiloti 2010 yilda respublikamiz yoshlarini intellektual, jismoniy va ma'naviy jihatdan rivojlantirish maqsadida tashkil etilgan.</p>
+      <p>Bugungi kunda 14 ta viloyat va Toshkent shahrida 100 000 dan ortiq a'zo bilan faoliyat yuritib, har yili 500 dan ziyod tadbir o'tkazib kelmoqda.</p>
+
+      <div style="margin:20px 0;">
+        <div style="margin-bottom:14px;">
+          <div style="font-weight:800;margin-bottom:4px;">🎯 Missiya</div>
+          <div style="color:var(--text-muted);font-size:14px;">Yoshlarni har tomonlama rivojlantirib, jamiyatga munosib shaxslar sifatida yetishtirish.</div>
+        </div>
+        <div>
+          <div style="font-weight:800;margin-bottom:4px;">👁 Vizyon</div>
+          <div style="color:var(--text-muted);font-size:14px;">Kelajak liderlarini tarbiyalash — O'zbekistonning yoniq nuri.</div>
+        </div>
+      </div>
+
+      <div class="values-grid">
+        <div class="value-item"><div class="vi">⚡</div>Faollik</div>
+        <div class="value-item"><div class="vi">🇺🇿</div>Vatanparvarlik</div>
+        <div class="value-item"><div class="vi">✅</div>Halollik</div>
+        <div class="value-item"><div class="vi">🤝</div>Jamoaviylik</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DIRECTIONS -->
+<section id="yonalishlar">
+  <div class="section-header fade-in">
+    <div class="section-tag">Faoliyat</div>
+    <h2>Yo'nalishlarimiz</h2>
+    <p>Har bir bola o'zining qiziqishi va iste'dodiga mos yo'nalishni tanlashi mumkin</p>
+  </div>
+
+  <div class="cards-grid">
+    <div class="dir-card fade-in">
+      <div class="dir-card-header" style="background:linear-gradient(135deg,#E3F2FD,#BBDEFB);">
+        <span>💻</span>
+      </div>
+      <div class="dir-card-body">
+        <h3>IT va Robototexnika</h3>
+        <p>Dasturlash asoslarini o'rganish, robot yasash va xalqaro tanlovlarda qatnashish imkoniyati.</p>
+        <div class="dir-tags">
+          <span class="dir-tag">Dasturlash</span>
+          <span class="dir-tag">Robot</span>
+          <span class="dir-tag">Tanlovlar</span>
+          <span class="age-badge">🎂 8–18 yosh</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="dir-card fade-in stagger-1">
+      <div class="dir-card-header" style="background:linear-gradient(135deg,#E8F5E9,#C8E6C9);">
+        <span>⚽</span>
+      </div>
+      <div class="dir-card-body">
+        <h3>Sport</h3>
+        <p>Futbol, shaxmat, yengil atletika va boshqa sport turlarida ko'nikma va mahorat oshirish.</p>
+        <div class="dir-tags">
+          <span class="dir-tag">Futbol</span>
+          <span class="dir-tag">Shaxmat</span>
+          <span class="dir-tag">Atletika</span>
+          <span class="age-badge">🎂 6–18 yosh</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="dir-card fade-in stagger-2">
+      <div class="dir-card-header" style="background:linear-gradient(135deg,#FFF8E1,#FFECB3);">
+        <span>🎨</span>
+      </div>
+      <div class="dir-card-body">
+        <h3>San'at va Ijod</h3>
+        <p>Rasm chizish, musiqa, raqs, haykaltaroshlik va boshqa ijodiy yo'nalishlar.</p>
+        <div class="dir-tags">
+          <span class="dir-tag">Rasm</span>
+          <span class="dir-tag">Musiqa</span>
+          <span class="dir-tag">Raqs</span>
+          <span class="age-badge">🎂 5–18 yosh</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="dir-card fade-in">
+      <div class="dir-card-header" style="background:linear-gradient(135deg,#FCE4EC,#F8BBD9);">
+        <span>📚</span>
+      </div>
+      <div class="dir-card-body">
+        <h3>Kitobxonlik</h3>
+        <p>Adabiyot, she'riyat, insho yozish va nutq san'atini rivojlantirish klublari.</p>
+        <div class="dir-tags">
+          <span class="dir-tag">Adabiyot</span>
+          <span class="dir-tag">She'riyat</span>
+          <span class="dir-tag">Nutq</span>
+          <span class="age-badge">🎂 7–18 yosh</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="dir-card fade-in stagger-1">
+      <div class="dir-card-header" style="background:linear-gradient(135deg,#EDE7F6,#D1C4E9);">
+        <span>🌱</span>
+      </div>
+      <div class="dir-card-body">
+        <h3>Ekologiya</h3>
+        <p>Tabiatni muhofaza qilish, ekologik loyihalar va yashil o'zbekiston harakati.</p>
+        <div class="dir-tags">
+          <span class="dir-tag">Tabiat</span>
+          <span class="dir-tag">Loyihalar</span>
+          <span class="dir-tag">Yashil hayot</span>
+          <span class="age-badge">🎂 8–18 yosh</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="dir-card fade-in stagger-2">
+      <div class="dir-card-header" style="background:linear-gradient(135deg,#E0F7FA,#B2EBF2);">
+        <span>🏅</span>
+      </div>
+      <div class="dir-card-body">
+        <h3>Yetakchilik</h3>
+        <p>Liderlik ko'nikmalar, jamoa boshqaruvi, ommaviy nutq va ijtimoiy loyihalar.</p>
+        <div class="dir-tags">
+          <span class="dir-tag">Liderlik</span>
+          <span class="dir-tag">Jamoaboshqaruv</span>
+          <span class="dir-tag">Notiqlik</span>
+          <span class="age-badge">🎂 12–18 yosh</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EVENTS -->
+<section id="tadbirlar">
+  <div class="section-header fade-in">
+    <div class="section-tag">Tadbirlar</div>
+    <h2>Yaqin tadbirlar</h2>
+    <p>Ro'yxatdan o'ting va qiziqarli tadbirlarda ishtirok eting</p>
+  </div>
+
+  <div class="events-grid">
+    <div class="event-card fade-in">
+      <div class="event-card-top" style="background:linear-gradient(135deg,#E3F2FD,#BBDEFB);">
+        <span>💻</span>
+        <div class="event-date-badge">
+          <div class="day">15</div>
+          <div class="mon">Mar</div>
+        </div>
+        <div class="event-type-badge">IT</div>
+      </div>
+      <div class="event-card-body">
+        <h3>O'zbekiston Junior Hackathon 2025</h3>
+        <p>Bolalar uchun dasturlash musobaqasi. 8-18 yoshdagi ishtirokchilar loyihalarini taqdim etadi.</p>
+        <div class="event-meta">
+          <span><i class="fas fa-map-marker-alt"></i> Toshkent</span>
+          <span><i class="fas fa-users"></i> 200+ o'rin</span>
+          <span><i class="fas fa-clock"></i> 09:00</span>
+        </div>
+        <a href="#azobulish" class="btn-primary" style="font-size:13px;padding:10px 18px;">Ro'yxatdan o'tish <i class="fas fa-arrow-right"></i></a>
+      </div>
+    </div>
+
+    <div class="event-card fade-in stagger-1">
+      <div class="event-card-top" style="background:linear-gradient(135deg,#E8F5E9,#C8E6C9);">
+        <span>🏆</span>
+        <div class="event-date-badge">
+          <div class="day">22</div>
+          <div class="mon">Mar</div>
+        </div>
+        <div class="event-type-badge">Sport</div>
+      </div>
+      <div class="event-card-body">
+        <h3>Respublika futbol turniri</h3>
+        <p>14 viloyat o'rtasida yosh futbolchilar musobaqasi. G'oliblar xalqaro turnirga yo'llanma oladi.</p>
+        <div class="event-meta">
+          <span><i class="fas fa-map-marker-alt"></i> Samarqand</span>
+          <span><i class="fas fa-users"></i> 14 jamoa</span>
+          <span><i class="fas fa-clock"></i> 10:00</span>
+        </div>
+        <a href="#azobulish" class="btn-primary" style="font-size:13px;padding:10px 18px;">Ro'yxatdan o'tish <i class="fas fa-arrow-right"></i></a>
+      </div>
+    </div>
+
+    <div class="event-card fade-in stagger-2">
+      <div class="event-card-top" style="background:linear-gradient(135deg,#FFF8E1,#FFECB3);">
+        <span>🎨</span>
+        <div class="event-date-badge">
+          <div class="day">05</div>
+          <div class="mon">Apr</div>
+        </div>
+        <div class="event-type-badge">San'at</div>
+      </div>
+      <div class="event-card-body">
+        <h3>Yosh rassomlar festivali</h3>
+        <p>Rasm va ijod festivali. Eng yaxshi asarlar Toshkent Ko'rgazmasida namoyish etiladi.</p>
+        <div class="event-meta">
+          <span><i class="fas fa-map-marker-alt"></i> Toshkent</span>
+          <span><i class="fas fa-users"></i> 500+ ishtirok</span>
+          <span><i class="fas fa-clock"></i> 11:00</span>
+        </div>
+        <a href="#azobulish" class="btn-primary" style="font-size:13px;padding:10px 18px;">Ro'yxatdan o'tish <i class="fas fa-arrow-right"></i></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- REGISTER FORM -->
+  <div style="max-width:700px;margin:0 auto;background:var(--bg);border-radius:24px;padding:36px;border:2px solid var(--border);" class="fade-in">
+    <h3 style="font-size:20px;font-weight:800;margin-bottom:24px;text-align:center;">📋 Tadbir uchun ro'yxatdan o'tish</h3>
+    <div class="form-row">
+      <div class="form-group" style="margin-bottom:0;">
+        <label style="color:var(--text-muted);">Ism</label>
+        <input type="text" placeholder="Isminggizni kiriting" style="background:white;border:2px solid var(--border);color:var(--text);border-radius:12px;width:100%;padding:12px 16px;font-family:'Nunito',sans-serif;font-size:14px;font-weight:600;outline:none;">
+      </div>
+      <div class="form-group" style="margin-bottom:0;">
+        <label style="color:var(--text-muted);">Familiya</label>
+        <input type="text" placeholder="Familiyangizni kiriting" style="background:white;border:2px solid var(--border);color:var(--text);border-radius:12px;width:100%;padding:12px 16px;font-family:'Nunito',sans-serif;font-size:14px;font-weight:600;outline:none;">
+      </div>
+    </div>
+    <div class="form-row" style="margin-top:16px;">
+      <div class="form-group" style="margin-bottom:0;">
+        <label style="color:var(--text-muted);">Yosh</label>
+        <input type="number" placeholder="Yoshingiz" min="5" max="18" style="background:white;border:2px solid var(--border);color:var(--text);border-radius:12px;width:100%;padding:12px 16px;font-family:'Nunito',sans-serif;font-size:14px;font-weight:600;outline:none;">
+      </div>
+      <div class="form-group" style="margin-bottom:0;">
+        <label style="color:var(--text-muted);">Tadbir tanlash</label>
+        <select style="background:white;border:2px solid var(--border);color:var(--text);border-radius:12px;width:100%;padding:12px 16px;font-family:'Nunito',sans-serif;font-size:14px;font-weight:600;outline:none;appearance:none;">
+          <option>Junior Hackathon 2025</option>
+          <option>Respublika futbol turniri</option>
+          <option>Yosh rassomlar festivali</option>
+        </select>
+      </div>
+    </div>
+    <div style="margin-top:16px;" class="form-group">
+      <label style="color:var(--text-muted);">Maktab</label>
+      <input type="text" placeholder="Maktabingiz nomi va raqami" style="background:white;border:2px solid var(--border);color:var(--text);border-radius:12px;width:100%;padding:12px 16px;font-family:'Nunito',sans-serif;font-size:14px;font-weight:600;outline:none;">
+    </div>
+    <div class="form-group">
+      <label style="color:var(--text-muted);">Ota-ona telefoni</label>
+      <input type="tel" placeholder="+998 90 000 00 00" style="background:white;border:2px solid var(--border);color:var(--text);border-radius:12px;width:100%;padding:12px 16px;font-family:'Nunito',sans-serif;font-size:14px;font-weight:600;outline:none;">
+    </div>
+    <button style="width:100%;background:var(--blue);color:white;font-family:'Nunito',sans-serif;font-size:16px;font-weight:900;padding:16px;border-radius:14px;border:none;cursor:pointer;box-shadow:0 6px 20px rgba(21,101,192,0.35);transition:all 0.2s;" onclick="showSuccess(this)">
+      ✅ Ro'yxatdan o'tish
+    </button>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="galereya">
+  <div class="section-header fade-in">
+    <div class="section-tag">Galereya</div>
+    <h2>Tadbir va faoliyatlarimizdan</h2>
+    <p>Bizning jonli va qiziqarli tadbirlarimizning yorqin lahzalari</p>
+  </div>
+
+  <div class="gallery-grid" style="max-width:1200px;margin:0 auto;">
+    <div class="gallery-item fade-in">
+      <div class="gallery-img" style="background:linear-gradient(135deg,#1565C0,#42A5F5);">🎉</div>
+      <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
+    </div>
+    <div class="gallery-item fade-in stagger-1">
+      <div class="gallery-img" style="background:linear-gradient(135deg,#2E7D32,#66BB6A);">⚽</div>
+      <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
+    </div>
+    <div class="gallery-item fade-in stagger-2">
+      <div class="gallery-img" style="background:linear-gradient(135deg,#F57F17,#FFCA28);">🎨</div>
+      <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
+    </div>
+    <div class="gallery-item fade-in stagger-1">
+      <div class="gallery-img" style="background:linear-gradient(135deg,#6A1B9A,#AB47BC);">💻</div>
+      <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
+    </div>
+    <div class="gallery-item fade-in">
+      <div class="gallery-img" style="background:linear-gradient(135deg,#00838F,#26C6DA);">📚</div>
+      <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
+    </div>
+    <div class="gallery-item fade-in stagger-1">
+      <div class="gallery-img" style="background:linear-gradient(135deg,#BF360C,#FF7043);">🏆</div>
+      <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWS -->
+<section id="yangiliklar">
+  <div class="section-header fade-in">
+    <div class="section-tag">Yangiliklar</div>
+    <h2>So'nggi yangiliklar</h2>
+    <p>Tashkilot hayotidan eng so'nggi xabarlar</p>
+  </div>
+
+  <div class="news-grid">
+    <div class="news-card fade-in">
+      <div class="news-card-img" style="background:linear-gradient(135deg,#E3F2FD,#BBDEFB);">📣</div>
+      <div class="news-card-body">
+        <div class="news-cat">Tadbir</div>
+        <h3>Yoshlar innovatsiya forumi muvaffaqiyatli yakunlandi</h3>
+        <p>Toshkentda o'tkazilgan forum davomida 500 dan ortiq yosh ishtirokchi o'z loyihalarini taqdim etdi.</p>
+        <div class="news-date"><i class="fas fa-calendar"></i> 28 Fevral 2025</div>
+      </div>
+    </div>
+
+    <div class="news-card fade-in stagger-1">
+      <div class="news-card-img" style="background:linear-gradient(135deg,#E8F5E9,#C8E6C9);">🏅</div>
+      <div class="news-card-body">
+        <div class="news-cat">Yutuq</div>
+        <h3>A'zolarimiz xalqaro olimpiadada 12 ta medal qo'lga kiritdi</h3>
+        <p>Rossiyada o'tkazilgan Xalqaro Yosh Olimlar olimpiadasida bolalarimiz yorqin natijalar ko'rsatdi.</p>
+        <div class="news-date"><i class="fas fa-calendar"></i> 20 Fevral 2025</div>
+      </div>
+    </div>
+
+    <div class="news-card fade-in stagger-2">
+      <div class="news-card-img" style="background:linear-gradient(135deg,#FFF8E1,#FFECB3);">📋</div>
+      <div class="news-card-body">
+        <div class="news-cat">E'lon</div>
+        <h3>Yangi hudud: Qashqadaryo viloyatida filial ochildi</h3>
+        <p>Tashkilotimiz endi Qashqadaryo viloyatida ham faoliyat yuritadi. Ro'yxatdan o'tish boshlandi.</p>
+        <div class="news-date"><i class="fas fa-calendar"></i> 15 Fevral 2025</div>
+      </div>
+    </div>
+  </div>
+
+  <div style="text-align:center;margin-top:32px;">
+    <a href="#" class="btn-primary" style="display:inline-flex;">Barcha yangiliklar <i class="fas fa-arrow-right"></i></a>
+  </div>
+</section>
+
+<!-- PARENTS -->
+<section id="ota-onalar">
+  <div class="section-header fade-in">
+    <div class="section-tag">Ota-onalar uchun</div>
+    <h2>Farzandingiz xavfsiz qo'llarda</h2>
+    <p>Biz bolalar xavfsizligi va rivojlanishini birinchi o'ringa qo'yamiz</p>
+  </div>
+
+  <div class="parents-grid">
+    <div class="parent-card fade-in">
+      <div class="icon" style="background:#E3F2FD;">🔒</div>
+      <h3>Xavfsizlik siyosati</h3>
+      <p>Barcha tadbirlarda maxsus xavfsizlik xodimlari va sertifikatlangan murabbiylar nazorat qiladi.</p>
+    </div>
+    <div class="parent-card fade-in stagger-1">
+      <div class="icon" style="background:#E8F5E9;">📈</div>
+      <h3>Rivojlanish hisoboti</h3>
+      <p>Har oyda farzandingizning rivojlanishi haqida batafsil hisobot va tavsiyalar yuboriladi.</p>
+    </div>
+    <div class="parent-card fade-in stagger-2">
+      <div class="icon" style="background:#FFF8E1;">🛡</div>
+      <h3>Ma'lumot himoyasi</h3>
+      <p>Shaxsiy ma'lumotlar HTTPS va zamonaviy shifrlash texnologiyalari bilan himoyalanadi.</p>
+    </div>
+    <div class="parent-card fade-in">
+      <div class="icon" style="background:#FCE4EC;">📱</div>
+      <h3>Ota-ona nazorati</h3>
+      <p>Telegram bot orqali tadbir jadvali, kelish-ketish vaqti va faollik haqida xabar oling.</p>
+    </div>
+  </div>
+
+  <!-- FAQ -->
+  <div class="faq-list">
+    <div style="text-align:center;margin-bottom:28px;">
+      <h3 style="font-size:24px;font-weight:800;">Ko'p so'raladigan savollar</h3>
+    </div>
+
+    <div class="faq-item" onclick="toggleFaq(this)">
+      <div class="faq-q">
+        A'zolik narxi qancha?
+        <i class="fas fa-chevron-down"></i>
+      </div>
+      <div class="faq-a">A'zolik bepul. Ayrim maxsus kurslarda nominal to'lov mavjud bo'lib, bu haqda oldindan xabar beriladi.</div>
+    </div>
+
+    <div class="faq-item" onclick="toggleFaq(this)">
+      <div class="faq-q">
+        Necha yoshdan a'zo bo'lish mumkin?
+        <i class="fas fa-chevron-down"></i>
+      </div>
+      <div class="faq-a">5 yoshdan 18 yoshgacha bo'lgan barcha bolalar a'zo bo'lishi mumkin. 10 yoshgacha ota-ona roziligi talab etiladi.</div>
+    </div>
+
+    <div class="faq-item" onclick="toggleFaq(this)">
+      <div class="faq-q">
+        Tadbirlar qanchalik xavfsiz?
+        <i class="fas fa-chevron-down"></i>
+      </div>
+      <div class="faq-a">Barcha tadbirlar davlat standartlariga muvofiq o'tkaziladi. Maxsus tibbiy xodim, xavfsizlik inspektori va sertifikatlangan pedagog har doim hozir bo'ladi.</div>
+    </div>
+
+    <div class="faq-item" onclick="toggleFaq(this)">
+      <div class="faq-q">
+        Farzandim qaysi yo'nalishni tanlashi kerak?
+        <i class="fas fa-chevron-down"></i>
+      </div>
+      <div class="faq-a">Biz bepul maslahat xizmati taklif etamiz. Mutaxassis bola bilan suhbat o'tkazib, qiziqish va iste'dodiga mos yo'nalishni tavsiya qiladi.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATE -->
+<section id="sertifikat">
+  <div class="section-header fade-in">
+    <div class="section-tag">Sertifikat</div>
+    <h2>Onlayn sertifikat yuklab oling</h2>
+    <p>Faoliyatingiz uchun rasmiy sertifikatni hoziroq oling</p>
+  </div>
+
+  <div class="cert-container">
+    <div class="cert-preview fade-in">
+      <div class="cert-logo">🏅</div>
+      <h3>O'zbekiston Bolalar Tashkiloti</h3>
+      <p style="font-size:12px;margin-bottom:12px;">Ushbu sertifikat quyidagi shaxsga beriladi:</p>
+      <div class="cert-name">Abdullayev Sardor</div>
+      <p style="font-size:12px;margin-top:16px;color:var(--text-muted);">IT va Robototexnika yo'nalishida muvaffaqiyatli ishtirok etganligi uchun</p>
+      <div style="display:flex;justify-content:space-between;margin-top:20px;font-size:11px;color:var(--text-muted);">
+        <span>2025-yil</span>
+        <span>BolalarTashkiloti.uz</span>
+      </div>
+    </div>
+
+    <div class="cert-info fade-in stagger-1">
+      <h3>Rasmiy sertifikat oling</h3>
+      <p>Tadbirlarda ishtirok etganingiz va ko'nikmalaringiz uchun davlat tomonidan tan olingan sertifikat olishingiz mumkin.</p>
+      <ul class="cert-steps">
+        <li><div class="step-num">1</div>Shaxsiy kabinetga kiring</li>
+        <li><div class="step-num">2</div>Sertifikatlar bo'limini oching</li>
+        <li><div class="step-num">3</div>Kerakli sertifikatni tanlang</li>
+        <li><div class="step-num">4</div>PDF formatda yuklab oling</li>
+      </ul>
+      <a href="#azobulish" class="btn-green">
+        <i class="fas fa-download"></i> Sertifikat olish
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- MEMBERSHIP -->
+<section id="azobulish">
+  <div class="section-header fade-in" style="margin-bottom:40px;">
+    <div class="section-tag" style="background:rgba(255,255,255,0.2);color:white;">A'zolik</div>
+    <h2 style="color:white;">Hoziroq a'zo bo'ling!</h2>
+    <p style="color:rgba(255,255,255,0.8);">Tashkilotimizga qo'shiling va kelajak liderlaridan biriga aylaning</p>
+  </div>
+
+  <div class="membership-container fade-in">
+    <div class="form-row">
+      <div class="form-group" style="margin-bottom:0;">
+        <label>Ism</label>
+        <input type="text" placeholder="Isminggizni kiriting">
+      </div>
+      <div class="form-group" style="margin-bottom:0;">
+        <label>Familiya</label>
+        <input type="text" placeholder="Familiyangizni kiriting">
+      </div>
+    </div>
+    <div class="form-row" style="margin-top:0;">
+      <div class="form-group" style="margin-bottom:0;">
+        <label>Yosh</label>
+        <input type="number" placeholder="Yoshingiz" min="5" max="18">
+      </div>
+      <div class="form-group" style="margin-bottom:0;">
+        <label>Maktab</label>
+        <input type="text" placeholder="Maktab nomi va raqami">
+      </div>
+    </div>
+    <div class="form-row" style="margin-top:0;">
+      <div class="form-group" style="margin-bottom:0;">
+        <label>Hudud</label>
+        <select>
+          <option>Toshkent shahri</option>
+          <option>Toshkent viloyati</option>
+          <option>Samarqand</option>
+          <option>Buxoro</option>
+          <option>Farg'ona</option>
+          <option>Andijon</option>
+          <option>Namangan</option>
+          <option>Qashqadaryo</option>
+          <option>Surxondaryo</option>
+          <option>Navoiy</option>
+          <option>Jizzax</option>
+          <option>Sirdaryo</option>
+          <option>Xorazm</option>
+          <option>Qoraqalpog'iston</option>
+        </select>
+      </div>
+      <div class="form-group" style="margin-bottom:0;">
+        <label>Yo'nalish tanlash</label>
+        <select>
+          <option>IT va Robototexnika</option>
+          <option>Sport</option>
+          <option>San'at va Ijod</option>
+          <option>Kitobxonlik</option>
+          <option>Ekologiya</option>
+          <option>Yetakchilik</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-group" style="margin-top:0;">
+      <label>Ota-ona telefoni</label>
+      <input type="tel" placeholder="+998 90 000 00 00">
+    </div>
+    <div class="checkbox-group">
+      <input type="checkbox" id="agree">
+      <label for="agree">Shaxsiy ma'lumotlarimni qayta ishlashga roziman va tashkilot qoidalari bilan tanishib chiqdim. Ota-onam roziligini bergan.</label>
+    </div>
+    <button class="btn-submit" onclick="showSuccess(this)">
+      🌟 A'zolikni rasmiylashtirish
+    </button>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="boglanish">
+  <div class="section-header fade-in">
+    <div class="section-tag">Bog'lanish</div>
+    <h2>Biz bilan bog'laning</h2>
+    <p>Har qanday savol va takliflaringiz uchun murojaat qiling</p>
+  </div>
+
+  <div class="contact-wrapper">
+    <div>
+      <div class="contact-info-cards">
+        <a class="contact-card fade-in" href="tel:+998712345678">
+          <div class="cc-icon" style="background:#E3F2FD;color:var(--blue);">📞</div>
+          <div class="cc-text">
+            <div class="cc-label">Telefon</div>
+            <div class="cc-val">+998 71 234 56 78</div>
+          </div>
+        </a>
+        <a class="contact-card fade-in stagger-1" href="mailto:info@bolartashkiloti.uz">
+          <div class="cc-icon" style="background:#E8F5E9;color:var(--green);">✉️</div>
+          <div class="cc-text">
+            <div class="cc-label">Email</div>
+            <div class="cc-val">info@bolartashkiloti.uz</div>
+          </div>
+        </a>
+        <a class="contact-card fade-in stagger-2" href="https://t.me/bolartashkiloti" target="_blank">
+          <div class="cc-icon" style="background:#E3F9FD;color:#0088CC;">✈️</div>
+          <div class="cc-text">
+            <div class="cc-label">Telegram</div>
+            <div class="cc-val">@bolartashkiloti</div>
+          </div>
+        </a>
+        <a class="contact-card fade-in" href="#">
+          <div class="cc-icon" style="background:#FFF8E1;color:var(--yellow);">📍</div>
+          <div class="cc-text">
+            <div class="cc-label">Manzil</div>
+            <div class="cc-val">Toshkent sh., Mustaqillik ko'chasi, 32</div>
+          </div>
+        </a>
+      </div>
+      <div class="map-placeholder fade-in stagger-1">
+        <div>🗺</div>
+        <p>Google Maps — Toshkent, Mustaqillik ko'chasi 32</p>
+      </div>
+    </div>
+
+    <div class="contact-form-box fade-in stagger-1">
+      <h3>📝 Onlayn murojaat</h3>
+      <div class="form-group">
+        <label>Ism Familiya</label>
+        <input type="text" placeholder="To'liq ismingiz">
+      </div>
+      <div class="form-group">
+        <label>Telefon</label>
+        <input type="tel" placeholder="+998 90 000 00 00">
+      </div>
+      <div class="form-group">
+        <label>Mavzu</label>
+        <input type="text" placeholder="Murojaat mavzusi">
+      </div>
+      <div class="form-group">
+        <label>Xabar</label>
+        <textarea rows="4" placeholder="Xabaringizni yozing..."></textarea>
+      </div>
+      <button class="btn-submit" onclick="showSuccess(this)">
+        📨 Yuborish
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="logo-row">
+        <div class="fi">🌟</div>
+        <span>O'zbekiston Bolalar Tashkiloti</span>
+      </div>
+      <p>Bolalar va yoshlarning har tomonlama rivojlanishi uchun mas'uliyatli va ishonchli tashkilot. 2010 yildan buyon faoliyat yuritib kelmoqda.</p>
+      <div class="social-links">
+        <a href="#"><i class="fab fa-telegram"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-facebook"></i></a>
+        <a href="#"><i class="fab fa-youtube"></i></a>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h4>Sahifalar</h4>
+      <ul>
+        <li><a href="#haqimizda">Biz haqimizda</a></li>
+        <li><a href="#yonalishlar">Yo'nalishlar</a></li>
+        <li><a href="#tadbirlar">Tadbirlar</a></li>
+        <li><a href="#galereya">Galereya</a></li>
+        <li><a href="#yangiliklar">Yangiliklar</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Xizmatlar</h4>
+      <ul>
+        <li><a href="#azobulish">A'zolik</a></li>
+        <li><a href="#sertifikat">Sertifikat</a></li>
+        <li><a href="#ota-onalar">Ota-onalar uchun</a></li>
+        <li><a href="#">Shaxsiy kabinet</a></li>
+        <li><a href="#">Telegram bot</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Bog'lanish</h4>
+      <ul>
+        <li><a href="tel:+998712345678">+998 71 234 56 78</a></li>
+        <li><a href="mailto:info@bolartashkiloti.uz">info@bolartashkiloti.uz</a></li>
+        <li><a href="#">Toshkent, Mustaqillik 32</a></li>
+        <li><a href="#">Dushanba–Shanba: 9:00–18:00</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2025 O'zbekiston Bolalar Tashkiloti. Barcha huquqlar himoyalangan. | BolalarTashkiloti.uz</p>
+    <div class="footer-certs">
+      <div class="cert-badge"><i class="fas fa-lock"></i> HTTPS</div>
+      <div class="cert-badge"><i class="fas fa-shield-alt"></i> Davlat sertifikati</div>
+      <div class="cert-badge"><i class="fas fa-child"></i> Bolalar uchun xavfsiz</div>
+    </div>
+  </div>
+</footer>
+
+<!-- FLOATING BUTTONS -->
+<div class="telegram-float">
+  <a href="https://t.me/bolartashkiloti" target="_blank" title="Telegram">
+    <i class="fab fa-telegram"></i>
+  </a>
+</div>
+
+<button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+  <i class="fas fa-arrow-up"></i>
+</button>
+
+<script>
+  // Mobile nav
+  function toggleMobileNav() {
+    document.getElementById('mobileNav').classList.toggle('open');
+  }
+
+  // FAQ toggle
+  function toggleFaq(el) {
+    el.classList.toggle('open');
+    const icon = el.querySelector('.faq-q i');
+    icon.style.transform = el.classList.contains('open') ? 'rotate(180deg)' : '';
+  }
+
+  // Success message
+  function showSuccess(btn) {
+    const orig = btn.innerHTML;
+    btn.innerHTML = '✅ Muvaffaqiyatli yuborildi!';
+    btn.style.background = '#2E7D32';
+    btn.style.color = 'white';
+    setTimeout(() => {
+      btn.innerHTML = orig;
+      btn.style.background = '';
+      btn.style.color = '';
+    }, 3000);
+  }
+
+  // Lang switch
+  function setLang(lang) {
+    document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+    event.target.classList.add('active');
+  }
+
+  // Scroll to top visibility
+  window.addEventListener('scroll', () => {
+    const st = document.getElementById('scrollTop');
+    if (window.scrollY > 400) st.classList.add('visible');
+    else st.classList.remove('visible');
+  });
+
+  // Fade in on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  // Smooth active nav
+  const sections = document.querySelectorAll('section[id]');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 100) current = s.id;
+    });
+    document.querySelectorAll('.nav-links a').forEach(a => {
+      a.style.color = '';
+      a.style.background = '';
+      if (a.getAttribute('href') === '#' + current) {
+        a.style.color = 'var(--blue)';
+        a.style.background = 'var(--bg)';
+      }
+    });
+  });
+</script>
+</body>
+</html>
